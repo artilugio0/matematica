@@ -423,3 +423,16 @@ Que tiene las mismas soluciones que la ecuación $(\sum\limits_{k=1}^n (A')_{ik}
 Que es la misma ecuación que la $i$-ésima ecuación del sistema $A' \cdot X' = O$, con $x_{n+1} = -1$.
 
 Como se cumple para todo $1 \leq i \leq m$, si $(x_1,\ \cdots,\ x_n)$ es solución del sistema original, entonces $(x_1,\ \cdots,\ x_n, -1)$ es solución del sistema extendido. Y si $(x_1,\ \cdots,\ x_n, -1)$ es solución del sistema extendido, entonces $(x_1,\ \cdots,\ x_n)$ es solución del sistema original.
+
+
+# Teorema 2.14
+
+Sean $A \in \mathbb{K}^{n \times n}$.
+
+Si se cumple $A \cdot X = X$ para todo $X$, entonces $A = I_n$.
+
+**Demostración**:
+
+Si se cumple $A \cdot X = X$ para todo $X$, en particular se cumple para las matrices canónicas $X = E_{i1}$ con $1 \leq i \leq n$. Dado que $A \cdot E_{i1} = E_{i1}$ es la $i$-ésima columna de $A$, $A$ es la matriz cuadrada con $1$ en las entradas en la diagonal y $0$ en cualquier otra posición. Por lo tanto, $A = I_n$.
+
+

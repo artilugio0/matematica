@@ -313,3 +313,28 @@ Por lo tanto $V = W + U$.
 Sea $t \in W \cap U$, entonces $t \in W$ y $t \in U$, entonces $t = \alpha_1' \cdot w_1 +\ \dots\ + \alpha_m' \cdot w_m$ y $t = \beta_1' \cdot u_1 +\ \dots\ + \beta_n' \cdot u_n$. Por lo tanto, $\alpha_1' \cdot w_1 +\ \dots\ + \alpha_m' \cdot w_m = \beta_1' \cdot u_1 +\ \dots\ + \beta_n' \cdot u_n$, lo que implica que $\alpha_1' =\ \dots\ = \alpha_m' = \beta_1' =\ \dots\ = \beta_n' = 0$ porque $\{w_1,\ \dots\ , w_m, u_1,\ \dots\ , u_n \}$ es linealmente independiente. Luego $t = o$ y $W \cap U = \{o\}$. Por lo tanto, por _Teorema 5.9_, $W + U$ es una suma directa.
 
 Entonces, $W \oplus U = V$.
+
+
+# Teorema 6.17
+
+Sea $V$ un espacio vectorial de dimensión finita $n$.
+
+Si $G$ es un conjunto de vectores linealmente independiente tal que $\langle G \rangle = V$, entonces $G$ tiene $n$ elementos.
+
+**Demostración**:
+
+Como $G$ genera a $V$, por el contrarrecíproco de _Teorema 6.8_, $G$ tiene al menos $n$ elementos. Y como $G$ es linealmente independiente, por el contrarrecíproco de _Teorema 6.10_, $G$ no tiene más de $n$ elementos. Por lo tanto, $G$ tiene $n$ elementos.
+
+
+#teorema
+
+
+# Teorema 6.18
+
+Sea $V$ un espacio vectorial de dimensión finita $n$.
+
+Si $G$ es un conjunto de $n$ vectores tal que $\langle G \rangle = V$, entonces $G$ es linealmente independiente.
+
+**Demostración**:
+
+Si $G$ no es linealmente independiente, entonces existe al menos un vector de $G$ que es combinación lineal del resto de los vectores de $G$, y por lo tanto hay un subconjunto propio de $G$ que genera a $V$, lo cual contradice al _Teorema 6.8_, dado que un conjunto de menos de $n$ elementos no puede generar a $V$. Por lo tanto $G$ debe ser linealmente independiente.

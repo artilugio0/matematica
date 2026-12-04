@@ -8,6 +8,16 @@ Los vectores fila de $A$ son $v_i \in \mathbb{K}^n$ tales que $(v_i)_j = (A)_{ij
 #definicion
 
 
+# Vectores columna de una matriz
+
+Sea $A \in \mathbb{K}^{m \times n}$.
+
+Los vectores columna de $A$ son $v_j \in \mathbb{K}^m$ tales que $(v_j)_i = (A)_{ij}$, con $1 \leq j \leq n$.
+
+
+#definicion
+
+
 # Espacio fila de una matriz
 
 Sean $A \in \mathbb{K}^{m \times n}$ y $S$ el conjunto de los vectores fila de $A$.
@@ -20,11 +30,13 @@ Espacio fila de $A = \langle S \rangle$.
 #definicion
 
 
-# Rango fila de una matriz
+# Espacio columna de una matriz
 
-Sea $A \in \mathbb{K}^{m \times n}$.
+Sean $A \in \mathbb{K}^{m \times n}$ y $S$ el conjunto de los vectores columna de $A$.
 
-El rango fila de $A$ es la dimensión de su espacio fila.
+El espacio columna de $A$ es el subespacio de $\mathbb{K}^m$ generado por los vectores columna de $A$.
+
+Espacio columna de $A = \langle S \rangle$.
 
 
 #definicion
@@ -102,13 +114,13 @@ Para todo $v \in S$ con $v \neq o$, $lead(v) \in \{k_1,\ \dots\ , k_r\}$, y tamb
 
 Sean $u_1,\ \dots\ , u_r$ los vectores fila no nulos de $R$, $v \in S$ y $lead(v) = t$.
 
-Si $t < k_1$, por _Teorema 8.3_, $(v)_t = \left(\sum\limits_{i = 1}^r (v)_{k_i} \cdot u_i \right)_t = \sum\limits_{i = 1}^r (v)_{k_i} \cdot (u_i)_t = \sum\limits_{i = 1}^r (v)_{k_i} \cdot 0 = 0$. Lo cual es absurdo, por lo tanto $t \geq k_1$.
+Si $t < k_1$, por _Teorema 8.3_, $(v)_t = \left(\sum\limits_{i = 1}^r (v)_{k_i} \cdot u_i \right)_t = \sum\limits_{i = 1}^r (v)_{k_i} \cdot (u_i)_t = \sum\limits_{i = 1}^r (v)_{k_i} \cdot 0 = 0$, lo cual es absurdo, por lo tanto $t \geq k_1$.
 
 Si $t \not\in \{k_1,\ \dots\ , k_r\}$, entonces $t > k_1$, y por _Teorema 8.3_, $v = \sum\limits_{i = 2}^r (v)_{k_i} \cdot u_i$.
 
 Dado que $R$ es escalonada reducida por filas, si $t < k_2$, por el mismo argumento anterior, se obtendría que $(v)_t = 0$, lo cual es absurdo, entonces $t \geq k_2$. Y si $t \not\in \{k_2,\ \dots\ , k_r\}$, entonces $t > k_2$, y por _Teorema 8.3_, $v = \sum\limits_{i = 3}^r (v)_{k_i} \cdot u_i$.
 
-El procedimiento puede repetirse hasta obtener que $t > k_r$, luego por _Teorema 8.3_, $v = \sum\limits_{i > r}^r (v)_{k_i} \cdot u_i = o$ lo cual es un absurdo. Por lo tanto $t \in \{k_1,\ \dots\ , k_r\}$.
+El procedimiento puede repetirse hasta obtener que $t > k_r$, luego por _Teorema 8.3_, $v = \sum\limits_{i > r}^r (v)_{k_i} \cdot u_i = o$, lo cual es un absurdo. Por lo tanto $t \in \{k_1,\ \dots\ , k_r\}$.
 
 Por otro lado también se cumple que $k_i = lead(u_i) \in \{lead(v) \mid v \in S \wedge v \neq o\}$. Por lo tanto $\{k_1,\ \dots\ , k_r\} = \{lead(v) \mid v \in S \wedge v \neq o\}$.
 
@@ -129,7 +141,7 @@ Dado que $S$ es un espacio vectorial de dimensión finita, tiene una base finita
 
 Si $S = \{o\}$, entonces la matriz $O$ es escalonada reducida por filas y su espacio fila es $S$. Es la única matriz que genera a $S$ dado que si hubiera otra matriz distinta tendría al menos un vector fila no nulo y generaría un espacio vectorial que contendría ese vector fila, y por lo tanto su espacio fila no sería $S$.
 
-Si $S \neq \{o\}$, sea $B = \{v_1,\ \dots\ , v_r\}$ una base de $S$, como $dim\ S \leq m$ entonces $r \leq m$. Sea $A \in \mathbb{K}^{m \times n}$ la matriz cuyas primeras $r$ filas son los vectores de la base $B$ y el resto de las filas son nulas, el espacio fila de $A$ es $S$. Por _Teorema 2.8_, existe una matriz escalonada reducida por filas $R$ equivalente por filas a $A$, y por _Teorema 8.1_, el espacio fila de $R$ es $S$.
+Si $S \neq \{o\}$, sea $B = \{v_1,\ \dots\ , v_r\}$ una base de $S$. Como $dim\ S \leq m$ entonces $r \leq m$. Sea $A \in \mathbb{K}^{m \times n}$ la matriz cuyas primeras $r$ filas son los vectores de la base $B$ y el resto de las filas son nulas, el espacio fila de $A$ es $S$. Por _Teorema 2.8_, existe una matriz escalonada reducida por filas $R$ equivalente por filas a $A$, y por _Teorema 8.1_, el espacio fila de $R$ es $S$.
 
 Dado que $B$ tiene $r$ vectores, $dim\ S = r \leq m$, por _Teorema 8.2_, $R$ tiene $r$ filas no nulas. Sea $k_i$ la columna en la que la fila $i$ de $R$ tiene su primera entrada no nula, con $1 \leq i \leq r$.
 
@@ -179,3 +191,46 @@ Si $A$ tiene el mismo espacio fila que $B$, entonces por _Teorema 8.1_, $R$ tien
 
 
 #teorema
+
+
+# Rango fila de una matriz
+
+Sea $A \in \mathbb{K}^{m \times n}$.
+
+El rango fila de $A$ es la dimensión de su espacio fila.
+
+
+#definicion
+
+
+# Rango columna de una matriz
+
+Sea $A \in \mathbb{K}^{m \times n}$.
+
+El rango columna de $A$ es la dimensión de su espacio columna.
+
+
+#definicion
+
+
+# Teorema 8.8
+
+Sea $A \in \mathbb{K}^{m \times n}$.
+
+$\text{rango fila}(A) = \text{rango columna}(A)$
+
+**Demostración**:
+
+Sean $\{v_1,\ \dots\ , v_n\}$ los vectores columna de $A$.
+
+Si $A = O$, entonces ambos rangos son $0$.
+
+Si $A \neq O$, sea $c = \text{rango columna}(A)$. Entonces existe una base $\{u_1,\ \dots\ , u_c\}$ que genera al espacio columna de $A$, y por lo tanto a los vectores $v_1,\ \dots\ , v_n$.
+
+Por lo tanto, existen $\alpha_{1j},\ \dots\ , \alpha_{cj} \in \mathbb{K}$ tales que $v_j = \alpha_{1j} \cdot u_1 +\ \dots\ + \alpha_{cj} \cdot u_c$, que equivale a decir que $A = U \cdot C$, donde $U \in \mathbb{K}^{m \times c}$ y sus vectores columna son $u_1,\ \dots\ , u_c$, y $C \in \mathbb{K}^{c \times n}$ tal que $(C)_{ij} = \alpha_{ij}$.
+
+Pero $A = U \cdot C$ implica que los vectores fila de $C$ generan a los vectores fila de $A$ y por lo tanto el espacio fila de $A$ está incluido en el espacio fila de $C$, entonces $\text{rango fila}(A) \leq \text{rango fila}(C)\leq c = \text{rango columna}(A)$. Luego, $\text{rango fila}(A) \leq \text{rango columna}(A)$.
+
+Usando el mismo razonamiento sobre $A^t$, se tiene que $\text{rango fila}(A^t) \leq \text{rango columna}(A^t)$. Por definición de matriz traspuesta, eso implica que $\text{rango columna}(A) \leq \text{rango fila}(A)$.
+
+Por lo tanto, $\text{rango columna}(A) = \text{rango fila}(A)$.

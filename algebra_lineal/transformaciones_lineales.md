@@ -1,0 +1,366 @@
+# Transformación lineal
+
+Sean $V, U$ dos espacios vectoriales sobre el mismo cuerpo $\mathbb{K}$.
+
+Una función $T: V \to U$ es una transformación lineal si y solo si para todo $v_1, v_2 \in V$ y $\alpha \in \mathbb{K}$ se cumple:
+
+$$
+\begin{aligned}
+T(v_1 + v_2) &= T(v_1) + T(v_2) \\
+T(\alpha \cdot v_1) &= \alpha \cdot T(v_1) \\
+\end{aligned}
+$$
+
+
+#definicion
+
+
+# Transformación lineal identidad
+
+Sea $V$ un espacio vectorial.
+
+Se denomina transformación lineal identidad a la transformación lineal $id: V \to V \mid id(v) = v$
+
+
+#definición
+
+
+# Teorema 9.1
+
+Sean $V, U$ dos espacios vectoriales sobre el mismo cuerpo $\mathbb{K}$.
+
+Una función $T: V \to U$ es una transformación lineal si y solo si para todo $v_1, v_2 \in V$ y $\alpha \in \mathbb{K}$ se cumple:
+
+$$
+T(\alpha \cdot v_1 + v_2) = \alpha \cdot T(v_1) + T(v_2)
+$$
+
+**Demostración**:
+
+($\Rightarrow$)
+
+Si $T$ es una transformación lineal, entonces $T(\alpha \cdot v_1 + v_2) = T(\alpha \cdot v_1) + T(v_2) = \alpha \cdot T(v_1) + T(v_2)$.
+
+($\Leftarrow$)
+
+Si se cumple que $T(\alpha \cdot v_1 + v_2) = \alpha \cdot T(v_1) + T(v_2)$, entonces:
+
+$$
+\begin{aligned}
+T(o) &= T(1 \cdot o + o) \\
+&= 1 \cdot T(o) + T(o) \\
+&= T(o) + T(o) \\
+\end{aligned}
+$$
+
+Entonces por _Teorema 4.1_, $T(o) = o$.
+
+Luego,
+
+$$
+\begin{aligned}
+T(\alpha \cdot v_1) &= T(\alpha \cdot v_1 + o) = \alpha \cdot T(v_1) + T(o) = \alpha \cdot T(v_1) + o = \alpha \cdot T(v_1) \\
+T(v_1 + v_2) &= T(1 \cdot v_1 + v_2) = 1 \cdot T(v_1) + T(v_2) = T(v_1) + T(v_2) \\
+\end{aligned}
+$$
+
+Por lo tanto $T$ es una transformación lineal.
+
+
+#teorema
+
+
+# Teorema 9.2
+
+Sea $T: V \to U$ una transformación lineal.
+
+$T(o) = o$
+
+Donde se utiliza el mismo símbolo $o$ para representar el neutro aditivo de cada espacio vectorial posiblemente distintos.
+
+**Demostración**
+
+Sea $v \in V$, como $T$ es una transformación lineal entonces $T(o) = T(0 \cdot v) = 0 \cdot T(v) = o$, donde la primera y última igualdad se da por _Teorema 4.4_.
+
+
+#teorema
+
+
+# Teorema 9.3
+
+Sean $V, U$ dos espacios vectoriales sobre el mismo cuerpo $\mathbb{K}$, $B = \{v_1,\ \dots\ , v_n\}$ una base de $V$ y $u_1,\ \dots\ , u_n \in U$.
+
+Existe una única transformación lineal $T$ tal que $T(v_i) = u_i$, con $1 \leq i \leq n$.
+
+**Demostración**
+
+Sea $v \in V$, existen $\alpha_1,\ \dots\ , \alpha_n$ únicos tales que $v = \alpha_1 \cdot v_1 +\ \dots\ + \alpha_n \cdot v_n$.
+
+Se define:
+
+$$
+\begin{aligned}
+T(v) &= \alpha_1 \cdot u_1 +\ \dots\ + \alpha_n \cdot u_n \\
+\end{aligned}
+$$
+
+$T$ es una función bien definida ya que, por _Teorema 7.1_, los $\alpha_i$ existen y son únicos para todo $v \in V$.
+
+Por su definición se cumple $T(v_i) = u_i$.
+
+Por otro lado, sean $v, w \in V$, tales que $v = \alpha_1 \cdot v_1 +\ \dots\ + \alpha_n \cdot v_n$ y $w = \gamma_1 \cdot v_1 +\ \dots\ + \gamma_n \cdot v_n$, y $\beta \in \mathbb{K}$.
+
+$$
+\begin{aligned}
+T(\beta \cdot v + w) &= T \left(\beta \cdot (\alpha_1 \cdot v_1 +\ \dots\ + \alpha_n \cdot v_n) + (\gamma_1 \cdot v_1 +\ \dots\ + \gamma_n \cdot v_n) \right) \\
+&= T(\beta \cdot \alpha_1 \cdot v_1 +\ \dots\ + \beta \cdot \alpha_n \cdot v_n + \gamma_1 \cdot v_1 +\ \dots\ + \gamma_n \cdot v_n) \\
+&= T \left((\beta \cdot \alpha_1 + \gamma_1) \cdot v_1 +\ \dots\ + (\beta \cdot \alpha_n + \gamma_n) \cdot v_n \right) \\
+&= (\beta \cdot \alpha_1 + \gamma_1) \cdot u_1 +\ \dots\ + (\beta \cdot \alpha_n + \gamma_n) \cdot u_n \\
+&= \beta \cdot (\alpha_1 \cdot u_1 +\ \dots\ + \alpha_n \cdot u_n) + (\gamma_1 \cdot u_1 +\ \dots\ + \gamma_n \cdot u_n) \\
+&= \beta \cdot T(v) + T(w) \\
+\end{aligned}
+$$
+
+Por _Teorema 9.1_, $T$ es una transformación lineal.
+
+Sea $T': V \to U$ una transformación lineal tal que $T'(v_i) = u_i$. Sea $v \in V$, tal que $v = \alpha_1 \cdot v_1 +\ \dots\ + \alpha_n \cdot v_n$, entonces:
+
+$$
+\begin{aligned}
+T'(v) &= T'(\alpha_1 \cdot v_1 +\ \dots\ + \alpha_n \cdot v_n) \\
+&= \alpha_1 \cdot u_1 +\ \dots\ + \alpha_n \cdot u_n \\
+&= \alpha_1 \cdot T(v_1) +\ \dots\ + \alpha_n \cdot T(v_n) \\
+&= T(\alpha_1 \cdot v_1 +\ \dots\ + \alpha_n \cdot v_n) \\
+&= T(v) \\
+\end{aligned}
+$$
+
+Por lo tanto $T = T'$, y $T$ es única.
+
+
+#teorema
+
+
+# Imagen de una transformación lineal
+
+Sean $V, U$ dos espacios vectoriales y $T: V \to U$ una transformación lineal.
+
+$Im(T) = \{u \in U \mid \exists\ v \in V, T(v) = u\}$.
+
+
+#definicion
+
+
+# Teorema 9.4
+
+Sean $V, U$ dos espacios vectoriales y $T: V \to U$ una transformación lineal.
+
+$Im(T)$ es un subespacio vectorial de $U$.
+
+**Demostración**
+
+Por definición, $Im(T) \subseteq U$.
+
+Por _Teorema 9.2_, $T(o) = o$, entonces $o \in Im(T)$ y $Im(T) \neq \emptyset$.
+
+Sean $u_1, u_2 \in Im(T)$ tales que $u_1 = T(v_1)$ y $u_2 = T(v_2)$ y $\alpha \in \mathbb{K}$. Entonces $\alpha \cdot u_1 + u_2 = \alpha \cdot T(v_1) + T(v_2) = T(\alpha \cdot v_1 + v_2) \in Im(T)$. Por lo tanto, por _Teorema 5.2_, $Im(T)$ es un subespacio vectorial de $U$.
+
+
+#teorema
+
+
+# Rango de una transformación lineal
+
+Sean $V, U$ dos espacios vectoriales y $T: V \to U$ una transformación lineal.
+
+$rango(T) = dim\ Im(T)$.
+
+
+#definicion
+
+
+# Núcleo de una transformación lineal
+
+Sean $V, U$ dos espacios vectoriales y $T: V \to U$ una transformación lineal.
+
+$Nu(T) = \{v \in V \mid T(v) = o\}$.
+
+
+#definicion
+
+
+# Teorema 9.5
+
+Sean $V, U$ dos espacios vectoriales y $T: V \to U$ una transformación lineal.
+
+$Nu(T)$ es un subespacio vectorial de $V$.
+
+**Demostración**:
+
+Por definición, $Nu(T) \subseteq V$.
+
+Por _Teorema 9.2_ $T(o) = o$, entonces $o \in Nu(T)$ y $Nu(T) \neq \emptyset$.
+
+Sean $v_1, v_2 \in Nu(T)$ y $\alpha \in \mathbb{K}$. Entonces $T(\alpha \cdot v_1 + v_2) = \alpha \cdot T(v_1) + T(v_2) = \alpha \cdot o + o = o$. Por lo tanto $\alpha \cdot v_1 + v_2 \in Nu(T)$. Luego, por _Teorema 5.2_, $Nu(T)$ es un subespacio vectorial de $V$.
+
+
+#teorema
+
+
+# Nulidad de una transformación lineal
+
+Sean $V, U$ dos espacios vectoriales y $T: V \to U$ una transformación lineal.
+
+$nulidad(T) = dim\ Nu(T)$.
+
+
+#definicion
+
+
+# Teorema 9.6
+
+Sean $V$ un espacio vectorial de dimensión finita, $U$ un espacio vectorial y $T: V \to U$ una transformación lineal.
+
+$dim\ V = rango(T) + nulidad(T) = dim\ Im(T) + dim\ Nu(T)$
+
+**Demostración**:
+
+Sea $dim\ V = n$. Como $Nu(T)$ es un subespacio vectorial de $V$, entonces por _Teorema 6.14_, $dim\ Nu(T) \leq n$. Sea $\{v_1,\ \dots\ , v_k\}$ una base de $Nu(T)$, por _Teorema 6.12_, ese conjunto linealmente independiente puede extenderse a una base de $V$, sea $B = \{v_1,\ \dots\ , v_k, v_{k+1},\ \dots\ , v_n\}$ una base de $V$.
+
+Sea $u \in Im(T)$, entonces existe $v \in V$ tal que $u = T(v)$. Expresando a $v$ como combinación lineal de los vectores de la base $B$ se tiene para ciertos $\alpha_1,\ \dots\ \alpha_n \in \mathbb{K}$:
+
+$$
+\begin{aligned}
+T(v) &= T(\alpha_1 \cdot v_1 +\ \dots\ + \alpha_k \cdot v_k + \alpha_{k+1} \cdot v_{k+1} +\ \dots\ + \alpha_n \cdot v_n) \\
+&= \alpha_1 \cdot T(v_1) +\ \dots\ + \alpha_k \cdot T(v_k) + \alpha_{k+1} \cdot T(v_{k+1}) +\ \dots\ + \alpha_n \cdot T(v_n) \\
+&= \alpha_1 \cdot o +\ \dots\ + \alpha_k \cdot o + \alpha_{k+1} \cdot T(v_{k+1}) +\ \dots\ + \alpha_n \cdot T(v_n) \\
+&= \alpha_{k+1} \cdot T(v_{k+1}) +\ \dots\ + \alpha_n \cdot T(v_n) \\
+\end{aligned}
+$$
+
+Entonces $Im(T) = \langle T(v_{k+1}),\ \dots\ T(v_n) \rangle$.
+
+Sean $\beta_{k+1},\ \dots\ \beta_n \in \mathbb{K}$ tales que $\beta_{k+1} \cdot T(v_{k+1}) +\ \dots\ + \beta_n \cdot T(v_n) = o$. Como $\beta_{k+1} \cdot T(v_{k+1}) +\ \dots\ + \beta_n \cdot T(v_n) = T(\beta_{k+1} \cdot v_{k+1} +\ \dots\ + \beta_n \cdot v_n) = o$, entonces $\beta_{k+1} \cdot v_{k+1} +\ \dots\ + \beta_n \cdot v_n \in Nu(T)$.
+
+Luego, existen $\gamma_1,\ \dots\ , \gamma_k \in \mathbb{K}$ tales que $\gamma_1 \cdot v_1 +\ \dots\ + \gamma_k \cdot v_k = \beta_{k+1} \cdot v_{k+1} +\ \dots\ + \beta_n \cdot v_n$, que implica que $\gamma_1 \cdot v_1 +\ \dots\ + \gamma_k \cdot v_k - \beta_{k+1} \cdot v_{k+1} -\ \dots\ - \beta_n \cdot v_n = o$, y por ser todos los vectores linealmente independientes eso implica que $\beta_{k+1} =\ \dots\ = \beta_n = 0$.
+
+Por lo tanto, $T(v_{k+1}),\ \dots\ , T(v_n)$ son linealmente independientes y forman una base de $Im(T)$.
+
+Luego, $dim\ V =n$, $dim\ Nu(T) = k$, $dim\ Im(T) = n - k$. Por lo tanto $dim\ V = rango(T) + nulidad(T) = dim\ Im(T) + dim\ Nu(T)$.
+
+
+#teorema
+
+
+# Teorema 9.7
+
+Sean $V, U$ espacios vectoriales sobre $\mathbb{K}$ y $\mathcal{L}(V, U)$ el conjunto de todas las transformaciones lineales con dominio $V$ y codominio $U$.
+
+$\mathcal{L}(V, U)$ es un espacio vectorial sobre $\mathbb{K}$ con las operaciones definidas por:
+
+$T_1 + T_2: V \to U \mid (T_1 + T_2)(v) = T_1(v) + T_2(v)$ 
+
+$\alpha \cdot T_1: V \to U \mid (\alpha \cdot T_1)(v) = \alpha \cdot T_1(v)$
+
+Para todo $T_1, T_2 \in \mathcal{L}(V, U)$, $\alpha \in \mathbb{K}$.
+
+**Demostración**:
+
+Sean $T_1, T_2, T_3 \in \mathcal{L}(V, U)$, $\alpha_1, \alpha_2 \in \mathbb{K}$ y $v, w \in V$.
+
+$(T_1 + T_2)(v) = T_1(v) + T_2(v) \in U$. También, $(T_1 + T_2)(\alpha_1 \cdot v + w) = T_1(\alpha_1 \cdot v + w) + T_2(\alpha_1 \cdot v + w) = \alpha_1 \cdot T_1(v) + T_2(w) + \alpha_1 \cdot T_2(v) + T_2(w) = \alpha_1 \cdot (T_1(v) + T_2(v)) + (T_1(w) + T_2(w)) = \alpha_1 \cdot (T_1 + T_2)(v) + (T_1 + T_2)(w)$. Entonces $(T_1 + T_2) \in \mathcal{L}(V, U)$.
+
+$(\alpha_1 \cdot T_1)(v) = \alpha_1 \cdot T_1(v) \in U$. También, $(\alpha_1 \cdot T_1)(\alpha_2 \cdot v + w) = \alpha_1 \cdot T_1(\alpha_2 \cdot v + w) = \alpha_1 \cdot (\alpha_2 \cdot T_1(v) + T_1(w)) = \alpha_2 \cdot (\alpha_1 \cdot T_1(v)) + \alpha_1 \cdot T_1(w) = \alpha_2 \cdot (\alpha_1 \cdot T_1)(v) + (\alpha_1 \cdot T_1)(w)$. Entonces $(\alpha_1 \cdot T_1) \in \mathcal{L}(V, U)$.
+
+$((T_1 + T_2) + T_3)(v) = (T_1 + T_2)(v) + T_3(v) = T_1(v) + T_2(v) + T_3(v) = T_1(v) + (T_2(v) + T_3(v)) = T_1(v) + (T_2 + T_3)(v) = (T_1 + (T_2 + T_3))(v)$
+
+Por lo tanto, $(T_1 + T_2) + T_3 = T_1 + (T_2 + T_3)$.
+
+Sea $O: V \to U \mid O(v) = o$. Entonces, $O(\alpha_1 \cdot v + w) = o = \alpha_1 \cdot O(v) + O(w)$. Por lo tanto $O \in \mathcal{L}(V, U)$.
+
+También, $(T_1 + O)(v) = T_1(v) + O(v) = T_1(v) + o = T_1(v)$, y $(O + T_1)(v) = O(v) + T_1(v) = o + T_1(v) = T_1(v)$. Por lo tanto $T_1 + O = O + T_1 = T_1$.
+
+Sea $T_1': V \to U \mid T_1'(v) = -T_1(v)$. Entonces, $T_1'(\alpha_1 \cdot v + w) = -T_1(\alpha_1 \cdot v + w) = -\alpha_1 \cdot T_1(v) - T_1(w) = \alpha_1 \cdot (-T_1(v)) + (-T_1(w)) = \alpha_1 \cdot T_1'(v) + T_1'(w)$. Por lo tanto $T_1' \in \mathcal{L}(V, U)$.
+
+También, $(T_1 + T_1')(v) = T_1(v) + T_1'(v) = T_1(v) - T_1(v) = o = O(v)$, y $(T_1' + T_1)(v) = T_1'(v) + T_1(v) = -T_1(v) + T_1(v) = o = O(v)$.
+
+Por lo tanto $T_1 + T_1' = T_1' + T_1 = O$, lo que implica que $T_1' = -T_1$.
+
+$(T_1 + T_2)(v) = T_1(v) + T_2(v) = T_2(v) + T_1(v) = (T_2 + T_1)(v)$. Por lo tanto $T_1 + T_2 = T_2 + T_1$.
+
+$((\alpha_1 \cdot \alpha_2) \cdot T_1)(v) = (\alpha_1 \cdot \alpha_2) \cdot T_1(v) = \alpha_1 \cdot (\alpha_2 \cdot T_1(v)) = \alpha_1 \cdot (\alpha_2 \cdot T_1)(v)$. Entonces $(\alpha_1 \cdot \alpha_2) \cdot T_1 = \alpha_1 \cdot (\alpha_2 \cdot T_1)$.
+
+$(1 \cdot T_1)(v) = 1 \cdot T_1(v) = T_1(v)$. Entonces $1 \cdot T_1 = T_1$.
+
+$(\alpha_1 \cdot (T_1 + T_2))(v) = \alpha_1 \cdot (T_1 + T_2)(v) = \alpha_1 \cdot (T_1(v) + T_2(v)) = \alpha_1 \cdot T_1(v) + \alpha_1 \cdot T_2(v) = (\alpha_1 \cdot T_1)(v) + (\alpha_1 \cdot T_2)(v) = (\alpha_1 \cdot T_1 + \alpha_1 \cdot T_2)(v)$. Entonces $\alpha_1 \cdot (T_1 + T_2) = \alpha_1 \cdot T_1 + \alpha_1 \cdot T_2$.
+
+$((\alpha_1 + \alpha_2) \cdot T_1)(v) = (\alpha_1 + \alpha_2) \cdot T_1(v) = \alpha_1 \cdot T_1(v) + \alpha_2 \cdot T_1(v) = (\alpha_1 \cdot T_1)(v) + (\alpha_2 \cdot T_1)(v) = (\alpha_1 \cdot T_1 + \alpha_2 \cdot T_1)(v)$. Entonces $(\alpha_1 + \alpha_2) \cdot T_1 = \alpha_1 \cdot T_1 + \alpha_2 \cdot T_1$.
+
+Por lo tanto $\mathcal{L}(V, U)$ es un espacio vectorial sobre $\mathbb{K}$.
+
+
+#teorema
+
+
+# Teorema 9.8
+
+Sean $V, U$ espacios vectoriales sobre $\mathbb{K}$ tales que $dim\ V = n$ y $dim\ U = m$. Entonces $dim\ \mathcal{L}(V, U) = m \cdot n$.
+
+**Demostración**:
+
+Sean $\{v_1,\ \dots\ , v_n\}$ una base de $V$ y $\{u_1,\ \dots\ , u_m\}$ una base de $U$. Se definen las transformaciones lineales $\phi_{ij}: V \to U$ tales que:
+
+$$
+\phi_{ij}(v_k) = 
+\begin{cases}
+\begin{aligned}
+u_i \quad &\text{si } k = j \\
+o \quad &\text{si }   k \neq j \\
+\end{aligned}
+\end{cases}
+$$
+
+Para $1 \leq i \leq m$ y $1 \leq j \leq n$. Por _Teorema 9.3_, las transformaciones lineales $\phi_{ij}$ están bien definidas y son únicas.
+
+Sea $T \in \mathcal{L}(V, U)$, por _Teorema 9.3_, $T$ queda definida por la imagen de cada uno de los vectores en la base $\{v_1,\ \dots\ , v_n\}$. A su vez, cada vector en la imagen de $T$ puede expresarse como una combinación lineal de los vectores en la base $\{u_1,\ \dots\ , u_m\}$. Sean $\alpha_{11},\ \dots\ , \alpha_{mn}$ tales que:
+
+$$
+\begin{aligned}
+T(v_1) &= \alpha_{11} \cdot u_1 +\ \dots\ + \alpha_{m1} \cdot u_m \\
+&\vdots \\
+T(v_n) &= \alpha_{1n} \cdot u_1 +\ \dots\ + \alpha_{mn} \cdot u_m \\
+\end{aligned}
+$$
+
+Sea $v_k \in \{v_1,\ \dots\ , v_n\}$, entonces:
+
+$$
+\begin{aligned}
+T(v_k) &= \sum\limits_{i = 1}^m \alpha_{ik} \cdot u_i \\
+&= \sum\limits_{i = 1}^m \alpha_{ik} \cdot \phi_{ik}(v_k) \\
+&= \sum\limits_{j = 1}^n \sum\limits_{i = 1}^m \alpha_{ij} \cdot \phi_{ij}(v_k) \\
+&= \sum\limits_{j = 1}^n \sum\limits_{i = 1}^m (\alpha_{ij} \cdot \phi_{ij})(v_k) \\
+&= \sum\limits_{j = 1}^n \left( \sum\limits_{i = 1}^m \alpha_{ij} \cdot \phi_{ij} \right)(v_k) \\
+&= \left(\sum\limits_{j = 1}^n \sum\limits_{i = 1}^m \alpha_{ij} \cdot \phi_{ij} \right)(v_k) \\
+\end{aligned}
+$$
+
+La segunda igualdad se da porque $\phi_{ik}(v_k) = u_i$ por definición de $\phi_{ik}$, y la tercera igualdad se da porque $\phi_{ij}(v_k) = o$ si $j \neq k$.
+
+Por lo tanto $T = \sum\limits_{j = 1}^n \sum\limits_{i = 1}^m \alpha_{ij} \cdot \phi_{ij}$ y es combinación lineal de las $\phi_{ij}$. Entonces, $\mathcal{L}(V, U) = \langle \phi_{11},\ \dots\ , \phi_{mn} \rangle$.
+
+Sean $\beta_{11},\ \dots\ , \beta_{mn} \in \mathbb{K}$ tales que $\beta_{11} \cdot \phi_{11} +\ \dots\ + \beta_{mn} \cdot \phi_{mn} = O$. Sea $v_k \in \{v_1,\ \dots\ , v_n\}$, entonces:
+
+$$
+\begin{aligned}
+O(v_k) &= o \\
+&= \beta_{11} \cdot \phi_{11}(v_k) +\ \dots\ + \beta_{mn} \cdot \phi_{mn}(v_k) \\
+&= \beta_{1k} \cdot \phi_{1k}(v_k) +\ \dots\ + \beta_{mk} \cdot \phi_{mk}(v_k) \\
+&= \beta_{1k} \cdot u_1 +\ \dots\ + \beta_{mk} \cdot u_m \\
+\end{aligned}
+$$
+
+Lo que implica que $\beta_{ik} = 0$ para $1 \leq i \leq m$ y $1 \leq k \leq n$. Por lo tanto $\{\phi_{11},\ \dots\ , \phi_{mn}\}$ es linealmente independiente, es una base de $\mathcal{L}(V, U)$ y $dim\ \mathcal{L}(V, U) = m \cdot n$.
+
+
+#teorema

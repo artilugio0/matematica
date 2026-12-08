@@ -19,10 +19,10 @@ $$
 
 Sea $V$ un espacio vectorial.
 
-Se denomina transformación lineal identidad a la transformación lineal $id: V \to V \mid id(v) = v$
+Se denomina transformación lineal identidad a la transformación lineal $I: V \to V \mid I(v) = v$
 
 
-#definición
+#definicion
 
 
 # Teorema 9.1
@@ -361,6 +361,199 @@ O(v_k) &= o \\
 $$
 
 Lo que implica que $\beta_{ik} = 0$ para $1 \leq i \leq m$ y $1 \leq k \leq n$. Por lo tanto $\{\phi_{11},\ \dots\ , \phi_{mn}\}$ es linealmente independiente, es una base de $\mathcal{L}(V, U)$ y $dim\ \mathcal{L}(V, U) = m \cdot n$.
+
+
+#teorema
+
+
+# Producto de transformaciones lineales
+
+Sean $V, U, W$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$, $T': U \to W$ transformaciones lineales.
+
+Se define el producto de transformaciones lineales como $T' \cdot T: V \to W \mid (T' \cdot T)(v) = (T' \circ T)(v) = T'(T(v))$
+
+
+#definicion
+
+
+# Teorema 9.9
+
+Sean $V, U, W$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$, $T': U \to W$ transformaciones lineales.
+
+$T' \cdot T: V \to W$ es una transformación lineal.
+
+**Demostración**:
+
+Sean $v_1, v_2 \in V$, $\alpha \in \mathbb{K}$.
+
+$$
+\begin{aligned}
+(T' \cdot T)(\alpha \cdot v_1 + v_2) &= T'(T(\alpha \cdot v_1 + v_2)) \\
+&= T'(\alpha \cdot T(v_1) + T(v_2)) \\
+&= \alpha \cdot T'(T(v_1)) + T'(T(v_2)) \\
+&= \alpha \cdot (T'\cdot T)(v_1) + (T' \cdot T)(v_2) \\
+\end{aligned}
+$$
+
+Por _Teorema 9.1_, $T' \cdot T$ es una transformación lineal.
+
+
+#teorema
+
+
+# Operador lineal
+
+Sea $V$ un espacio vectorial. Un operador lineal en $V$ es una transformación lineal cuyo dominio y codominio son $V$.
+
+Se denota por $\mathcal{L}(V)$ al espacio vectorial de operadores lineales en $V$. Es decir, $\mathcal{L}(V) = \mathcal{L}(V, V)$.
+
+
+#definicion
+
+
+# Teorema 9.10
+
+Sean $V$ un espacio vectorial y $T \in \mathcal{L}(V)$.
+
+$I \cdot T = T \cdot I = T$.
+
+**Demostración**:
+
+Sea $v \in V$.
+
+$(I \cdot T)(v) = I(T(v)) = T(v)$
+
+$(T \cdot I)(v) = T(I(v)) = T(v)$
+
+Por lo tanto, $I \cdot T = T \cdot I = T$.
+
+
+#teorema
+
+
+# Teorema 9.11
+
+Sean $V$ un espacio vectorial y $T, F, G \in \mathcal{L}(V)$.
+
+$T \cdot (F + G) = T \cdot F + T \cdot G$.
+
+**Demostración**:
+
+Sea $v \in V$.
+
+$(T \cdot (F + G))(v) = T((F + G)(v)) = T(F(v) + G(v)) = T(F(v)) + T(G(v)) = (T \cdot F)(v) + (T \cdot G)(v) = (T \cdot F + T \cdot G)(v)$
+
+Por lo tanto, $T \cdot (F + G) = T \cdot F + T \cdot G$.
+
+
+#teorema
+
+
+# Teorema 9.12
+
+Sean $V$ un espacio vectorial, $T, F \in \mathcal{L}(V)$ y $\alpha \in \mathbb{K}$.
+
+$(\alpha \cdot T) \cdot F = \alpha \cdot (T \cdot F) = T \cdot (\alpha \cdot F)$.
+
+**Demostración**:
+
+Sea $v \in V$.
+
+$((\alpha \cdot T) \cdot F)(v) = (\alpha \cdot T)(F(v)) = \alpha \cdot (T(F(v))) = \alpha \cdot (T \cdot F)(v) = (\alpha \cdot (T \cdot F))(v)$
+
+$((\alpha \cdot T) \cdot F)(v) = (\alpha \cdot T)(F(v)) = \alpha \cdot (T(F(v))) = T(\alpha \cdot F(v)) = T((\alpha \cdot F)(v)) = (T \cdot (\alpha \cdot F))(v)$
+
+Por lo tanto, $(\alpha \cdot T) \cdot F = \alpha \cdot (T \cdot F) = T \cdot (\alpha \cdot F)$.
+
+
+#teorema
+
+
+# Transformación lineal inversible
+
+Sean $V, U$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$ una transformación lineal.
+
+$T$ es inversible si y solo si tiene función inversa a izquierda y a derecha.
+
+De forma equivalente $T$ es inversible si y solo si es biyectiva.
+
+$T^{-1}: U \to V \mid T^{-1}(u) = v \Leftrightarrow T(v) = u$.
+
+
+#definicion
+
+
+# Teorema 9.13
+
+Sean $V, U$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$ una transformación lineal inversible.
+
+$T^{-1}: U \to V$ es una transformación lineal.
+
+**Demostración**:
+
+Sean $u_1, u_2 \in U$, y $\alpha \in \mathbb{K}$.
+
+Sean $v_1, v_2 \in V$ tales que $T^{-1}(u_1) = v_1$ y $T^{-1}(u_2) = v_2$. Entonces, $T(v_1) = u_1$ y $T(v_2) = u_2$.
+
+Luego, $T(\alpha \cdot v_1 + v_2) = \alpha \cdot u_1 + u_2$
+
+Entonces, $T^{-1}(\alpha \cdot u_1 + u_2) = \alpha \cdot v_1 + v_2 = \alpha \cdot T^{-1}(u_1) + T^{-1}(u_2)$.
+
+Por _Teorema 9.1_, $T^{-1}$ es una transformación lineal.
+
+
+#teorema
+
+
+# Teorema 9.14
+
+Sean $V, U, W$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$, $F: U \to W$ transformaciones lineales inversibles.
+
+$(F \cdot T)^{-1} = T^{-1} \cdot F^{-1}$
+
+**Demostración**:
+
+Sea $w \in W$.
+
+Sea $u \in U$ tal que $F^{-1}(w) = u$, entonces $F(u) = w$.
+
+Sea $v \in V$ tal que $T^{-1}(u) = v$, entonces $T(v) = u$.
+
+Entonces, $(F \cdot T)(v) = F(T(v)) = F(u) = w$. Luego,
+
+$$
+\begin{aligned}
+((F \cdot T) \cdot (T^{-1} \cdot F^{-1}))(w) &= (F \cdot T)((T^{-1} \cdot F^{-1})(w)) \\
+&= (F \cdot T)(T^{-1}(F^{-1}(w))) \\
+&= (F \cdot T)(T^{-1}(u)) \\
+&= (F \cdot T)(v) \\
+&= w \\
+\end{aligned}
+$$
+
+Por lo tanto, $(F \cdot T) \cdot (T^{-1} \cdot F^{-1}) = I_W$.
+
+Sea $v \in V$.
+
+Sea $u \in U$ tal que $T(v) = u$, entonces $T^{-1}(u) = v$.
+
+Sea $w \in W$ tal que $F(u) = w$, entonces $F^{-1}(w) = u$.
+
+Entonces, $(T^{-1} \cdot F^{-1})(w) = T^{-1}(F^{-1}(w)) = T^{-1}(u) = v$. Luego,
+
+$$
+\begin{aligned}
+((T^{-1} \cdot F^{-1}) \cdot (F \cdot T))(v) &= (T^{-1} \cdot F^{-1})((F \cdot T)(v)) \\
+&= (T^{-1} \cdot F^{-1})(F(T(v))) \\
+&= (T^{-1} \cdot F^{-1})(F(u)) \\
+&= (T^{-1} \cdot F^{-1})(w) \\
+&= v \\
+\end{aligned}
+$$
+
+Por lo tanto, $(T^{-1} \cdot F^{-1}) \cdot (F \cdot T) = I_V$.
+
+Entonces, $(F \cdot T)^{-1} = T^{-1} \cdot F^{-1}$.
 
 
 #teorema

@@ -557,3 +557,104 @@ Entonces, $(F \cdot T)^{-1} = T^{-1} \cdot F^{-1}$.
 
 
 #teorema
+
+
+# Monomorfismo
+
+Sean $V, U$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$ una transformación lineal.
+
+$T$ es un monomorfismo si y solo si $T$ es inyectiva.
+
+También se dice que $T$ es una transformación lineal no singular.
+
+
+#definicion
+
+
+# Epimorfismo
+
+Sean $V, U$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$ una transformación lineal.
+
+$T$ es un epimorfismo si y solo si $T$ es sobreyectiva.
+
+
+#definicion
+
+
+# Isomorfismo
+
+Sean $V, U$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$ una transformación lineal.
+
+$T$ es un isomorfismo si y solo si $T$ es biyectiva.
+
+
+#definicion
+
+
+# Teorema 9.15
+
+Sean $V, U$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$ una transformación lineal.
+
+$T$ es un monomorfismo si y solo si $Nu(T) = \{o\}$.
+
+**Demostración**:
+
+($\Rightarrow$)
+
+Si $T$ es un monomorfismo, sea $v \in V$ tal que $v \in Nu(T)$. Entonces, $T(v) = o$, también por _Teorema 9.2_, $T(o) = o$. Como $T$ es un monomorfismo, entonces $v = o$, y por lo tanto $Nu(T) = \{o\}$.
+
+($\Leftarrow$)
+
+Si $Nu(T) = \{o\}$, sean $v_1, v_2 \in V$ tales que $T(v_1) = T(v_2)$. Entonces, $o = T(v_1) - T(v_2) = T(v_1 - v_2)$. Por lo tanto, $v_1 - v_2 \in Nu(T)$ y $v_1 - v_2 = o$, lo que implica que $v_1 = v_2$. Entonces $T$ es inyectiva y es un monomorfismo.
+
+
+#teorema
+
+
+# Teorema 9.16
+
+Sean $V, U$ espacios vectoriales sobre $\mathbb{K}$ y $T: V \to U$ una transformación lineal.
+
+$T$ es un monomorfismo si y solo si $T$ transforma a todo subconjunto linealmente independiente de $V$ en un conjunto linealmente independiente de $U$.
+
+Los monomorfismos preservan la independencia lineal.
+
+**Demostración**:
+
+($\Rightarrow$)
+
+Si $T$ es un monomorfismo, sea $S \subseteq V$ un conjunto linealmente independiente. Sean $T(v_1),\ \dots\ , T(v_k) \in T(S)$ distintos, entonces por ser $T$ monomorfismo, $v_1,\ \dots\ v_k$ son distintos y linealmente independientes por ser miembros de $S$. Si $\sum\limits_{i = 1}^k \alpha_i \cdot T(v_i) = o$, entonces $T \left(\sum\limits_{i = 1}^k \alpha_i \cdot v_i \right) = o$. Como $T$ es un monomorfismo, por _Teorema 9.15_, $\sum\limits_{i = 1}^k \alpha_i \cdot v_i = o$, lo que implica que $\alpha_1 =\ \dots\ = \alpha_k = 0$ porque $v_1,\ \dots\ , v_k$ son linealmente independientes. Entonces, el conjunto $T(S)$ es linealmente independiente.
+
+($\Leftarrow$)
+
+Si $V = \{o\}$, la única transformación lineal es la definida por $T(o) = o$ que es un monomorfismo. 
+
+Se supone que $V \neq \{o\}$ y que para todo conjunto $S \subseteq V$ linealmente independiente se cumple que $T(S)$ es linealmente independiente. Sea $\{v\} \subseteq V$ un conjunto linealmente independiente, entonces $v \neq o$. Por hipótesis, $\{T(v)\}$ es linealmente independiente y por lo tanto $T(v) \neq o$. Luego, $v \neq o$ implica que $v \not\in Nu(T)$, y por lo tanto $Nu(T) = \{o\}$. Por _Teorema 9.15_, $T$ es un monomorfismo.
+
+
+#teorema
+
+
+# Teorema 9.17
+
+Sean $V, U$ espacios vectoriales de dimensión finita sobre $\mathbb{K}$ tales que $dim\ V = dim\ U$ y $T: V \to U$ una transformación lineal.
+
+Las siguientes afirmaciones son equivalentes:
+
+- $T$ es un monomorfismo
+- $T$ es un epimorfismo
+- $T$ es un isomorfismo
+- $T$ es inversible
+
+**Demostración**:
+
+Si $T$ es un monomorfismo entonces por _Teorema 9.15_, $Nu(T) = \{o\}$. Por _Teorema 9.6_ $dim\ V = dim\ Nu(T) + dim\ Im(T) = 0 + dim\ Im(T) = dim\ Im(T)$. Y como $dim\ V = dim\ U$, entonces $dim\ U = dim\ Im(T)$. Una base de $Im(T)$ es un conjunto linealmente independiente con la misma cantidad de elementos que la dimensión de $U$ y, por _Teorema 6.9_, también es una base de $U$. Por lo tanto $Im(T) = U$ y $T$ es un epimorfismo.
+
+Si $T$ es un epimorfismo, entonces $Im(T) = U$ y por _Teorema 9.6_, $dim\ Nu(T) = dim\ V - dim\ U = 0$. Entonces $Nu(T) = \{o\}$ y por _Teorema 9.15_, $T$ es un monomorfismo. Luego $T$ es biyectiva y es un isomorfismo.
+
+Si $T$ es un isomorfismo, entonces $T$ es biyectiva y por lo tanto es inversible.
+
+Si $T$ es inversible, entonces $T$ es inyectiva y es un monomorfismo.
+
+
+#teorema
